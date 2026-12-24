@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ECIC//ECIC27//EN
+BEGIN:VEVENT
+UID:ecic27@ecic
+DTSTAMP:20261224T170000Z
+DTSTART:20270522T120000Z
+DTEND:20270522T203000Z
+SUMMARY:ECIC'27 – East Coast Innovation Conference
+LOCATION:5817 Wesleyan Drive\, Virginia Beach\, VA 23455
+URL:https://www.eventbrite.com/e/east-coast-innovation-conference-ecic-tickets-2007793331904
+END:VEVENT
+END:VCALENDAR

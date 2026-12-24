@@ -1,0 +1,16 @@
+[
+  {"start": "8:00", "end": "8:45", "kind": "open", "title": "Check-in", "text": "Doors open. Posters and vendor tables are ready to visit."},
+  {"start": "8:45", "end": "9:00", "kind": "stage", "title": "Opening remarks", "text": "Welcome, and how the day works."},
+  {"start": "9:00", "end": "9:40", "kind": "stage", "title": "Opening keynote", "text": "One speaker, one story, with time for questions."},
+  {"start": "9:40", "end": "10:40", "kind": "stage", "title": "Session one: Building", "text": "Talks from people who made something: a company, a product, an organization."},
+  {"start": "10:40", "end": "11:10", "kind": "floor", "title": "Break with posters and vendors", "text": "Time to follow up with the morning’s speakers."},
+  {"start": "11:10", "end": "12:10", "kind": "stage", "title": "Session two: Discovering", "text": "Talks from people who went looking for answers in the lab, in the field or on the job."},
+  {"start": "12:10", "end": "13:10", "kind": "open", "title": "Midday break", "text": "Food arrangements will be announced."},
+  {"start": "13:10", "end": "14:00", "kind": "floor", "title": "Poster session and vendor showcase", "text": "Presenters stand at their boards. Vendors run demonstrations."},
+  {"start": "14:00", "end": "14:45", "kind": "stage", "title": "Session three: Changing course", "text": "Talks from people whose experience changed how they think."},
+  {"start": "14:45", "end": "15:15", "kind": "stage", "title": "Open conversation", "text": "Speakers from all three sessions take questions from the floor."},
+  {"start": "15:15", "end": "15:30", "kind": "open", "title": "Break", "text": ""},
+  {"start": "15:30", "end": "16:00", "kind": "stage", "title": "Closing keynote", "text": "One speaker, looking ahead."},
+  {"start": "16:00", "end": "16:15", "kind": "stage", "title": "Closing remarks", "text": ""},
+  {"start": "16:15", "end": "16:30", "kind": "open", "title": "Networking", "text": "The floor stays open until 4:30."}
+]

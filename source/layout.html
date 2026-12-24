@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="East Coast Innovation Conference">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{site_url}}/assets/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ECIC’27, East Coast Innovation Conference, May 22, 2027, Virginia Beach, Virginia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1B26">
+<link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{root}}assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="{{root}}assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="{{root}}assets/css/site.css">
+<script src="{{root}}assets/js/site.js" defer></script>
+</head>
+<body class="theme-{{theme}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header__row">
+    <a class="header__logo" href="{{root}}index.html"><img class="logo-ink" src="{{root}}assets/img/logo.svg" alt="ECIC’27 home" width="150" height="32"><img class="logo-paper" src="{{root}}assets/img/logo-reversed.svg" alt="" width="150" height="32"></a>
+    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>{{nav}}</ul>
+      <a class="button" href="{{register_url}}">Register</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <a href="{{root}}index.html"><img src="{{root}}assets/img/logo-reversed.svg" alt="ECIC’27 home" width="330" height="71" loading="lazy"></a>
+      <p>{{name}}<br>{{date}}<br>{{city_short}}</p>
+    </div>
+    <div class="footer__cols">
+      <ul class="footer__nav">{{nav}}</ul>
+      <address>
+        <a href="mailto:{{email}}">{{email}}</a><br>
+        <a href="tel:{{phone_link}}">{{phone}}</a>
+      </address>
+      <a class="button" href="{{register_url}}">Register on Eventbrite</a>
+    </div>
+    <p class="footer__legal">© 2026 {{name}}. Organized by {{organizer}}. Shoreline data from Natural Earth.</p>
+  </div>
+</footer>
+</body>
+</html>

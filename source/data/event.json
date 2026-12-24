@@ -1,0 +1,18 @@
+{
+  "name": "East Coast Innovation Conference",
+  "short": "ECIC’27",
+  "date": "Saturday, May 22, 2027",
+  "date_short": "May 22, 2027",
+  "hours": "8:00 AM – 4:30 PM",
+  "street": "5817 Wesleyan Drive",
+  "city": "Virginia Beach, Virginia 23455",
+  "city_short": "Virginia Beach, Virginia",
+  "organizer": "Bradley Song",
+  "email": "bradley.r.song@gmail.com",
+  "phone": "(757) 763-7516",
+  "phone_link": "+17577637516",
+  "register_url": "https://www.eventbrite.com/e/east-coast-innovation-conference-ecic-tickets-2007793331904",
+  "maps_url": "https://www.google.com/maps/search/?api=1&query=5817+Wesleyan+Drive+Virginia+Beach+VA+23455",
+  "site_url": "https://brabcraft.github.io/ECIC",
+  "release_date": "December 24, 2026"
+}
