@@ -6,7 +6,7 @@ const D = require('docx');
 const ROOT = path.resolve(__dirname, '../..');
 const E = JSON.parse(fs.readFileSync(path.join(ROOT, 'source/data/event.json'), 'utf8'));
 const SCHEDULE = JSON.parse(fs.readFileSync(path.join(ROOT, 'source/data/schedule.json'), 'utf8'));
-const INK = '0B1B26', SLATE = '4B5F6B', RED = 'D93A17', LINE = 'C5D2D8', SHOAL = 'EEF3F4';
+const INK = '000000', SLATE = '555B68', BLUE = '1746FF', LINE = 'C9CDD6';   // neon yellow is for dark grounds only
 const TEXT = 'Inter', HEAD = 'Inter SemiBold';
 const W = 12240, H = 15840, M = 1296, BODY = W - 2 * M;        // 0.9 in margins
 
@@ -51,10 +51,10 @@ const styles = {
   paragraphStyles: [
     { id: 'Lead', name: 'Lead', basedOn: 'Normal', next: 'Normal', run: { size: 27, color: INK, characterSpacing: -6 }, paragraph: { spacing: { after: 180, line: 312 } } },
     { id: 'Cell', name: 'Cell', basedOn: 'Normal', run: { size: 20 }, paragraph: { spacing: { after: 0, line: 264 } } },
-    { id: 'Tag', name: 'Tag', basedOn: 'Normal', run: { font: HEAD, size: 19, color: RED }, paragraph: { spacing: { before: 0, after: 60 } } },
+    { id: 'Tag', name: 'Tag', basedOn: 'Normal', run: { font: HEAD, size: 19, color: BLUE }, paragraph: { spacing: { before: 0, after: 60 } } },
   ],
 };
-const numbering = { config: [{ reference: 'dash', levels: [{ level: 0, format: D.LevelFormat.BULLET, text: '–', alignment: D.AlignmentType.LEFT, style: { run: { font: TEXT, color: RED }, paragraph: { indent: { left: 300, hanging: 300 } } } }] }] };
+const numbering = { config: [{ reference: 'dash', levels: [{ level: 0, format: D.LevelFormat.BULLET, text: '–', alignment: D.AlignmentType.LEFT, style: { run: { font: TEXT, color: BLUE }, paragraph: { indent: { left: 300, hanging: 300 } } } }] }] };
 const footer = (label) => new D.Footer({ children: [new D.Paragraph({
   border: { top: { ...rule(LINE), space: 10 } }, tabStops: [{ type: D.TabStopType.RIGHT, position: BODY }], spacing: { after: 0 },
   children: [run(label, { size: 17, color: SLATE }), new D.TextRun({ children: ['\t', D.PageNumber.CURRENT], size: 17, color: SLATE })] })] });
@@ -68,7 +68,7 @@ const overview = [
     floating: { horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.PAGE, offset: 0 }, verticalPosition: { relative: D.VerticalPositionRelativeFrom.PAGE, offset: 0 }, behindDocument: true, wrap: { type: D.TextWrappingType.NONE } } })] }),
   gap(600),
   new D.Paragraph({ heading: D.HeadingLevel.TITLE, children: [run('Conference'), new D.TextRun({ text: 'Overview', break: 1 })] }),
-  new D.Paragraph({ spacing: { before: 60, after: 0 }, children: [run(`${E.date}`, { color: 'FFFFFF' }), new D.TextRun({ text: E.city_short, color: 'FFFFFF', break: 1 })] }),
+  new D.Paragraph({ spacing: { before: 60, after: 0 }, children: [run(`${E.date}`, { color: 'FFFFFF' }), new D.TextRun({ text: `${E.campus}, Virginia Beach`, color: 'FFFFFF', break: 1 })] }),
   gap(960),
   h1('Mission and vision', false),
   lead('The East Coast Innovation Conference (ECIC) is a one-day, multidisciplinary conference that connects real-world experience and innovative thinking with the next generation. ECIC’27 is its first edition.'),
@@ -109,7 +109,7 @@ const overview = [
   p('**Attendees** bring the questions. The format depends on them.'),
 
   h1('Format and schedule'),
-  p(`**Confirmed:** ${E.date}, ${E.hours}, with talks, poster exhibitions and vendor showcases.`),
+  p(`**Confirmed:** ${E.date}, ${E.hours}, at ${E.campus}, with talks, poster exhibitions and vendor showcases.`),
   p('**Proposed:** one main stage, so that everyone hears the same talks, and a floor for posters and vendors that opens in every break. Keynotes run 30 to 40 minutes and short talks 15 to 20 minutes, both including questions. In the open conversation, speakers return together and the audience sets the topics.'),
   h2('Provisional schedule'),
   p('Times, order and titles may change as speakers are confirmed.', { style: 'Tag' }),
@@ -118,11 +118,11 @@ const overview = [
   p('More than three of the day’s eight and a half hours are set aside for check-in, breaks, posters, vendors and networking. Presenters stand with their work, and speakers are encouraged to stay on the floor after their sessions.'),
 
   h1('Venue and event experience'),
-  lead(`ECIC’27 takes place at ${E.street}, ${E.city}.`),
+  lead(`ECIC’27 takes place on the campus of ${E.campus}, ${E.street}, ${E.city}.`),
   new D.Paragraph({ spacing: { before: 60, after: 60 }, children: [image('venue-map.png', 643, 338, 'Map of Hampton Roads showing the approximate position of the venue in Virginia Beach, east of Norfolk')] }),
   p('Venue position is approximate. Shoreline from Natural Earth.', { run: { size: 17 }, style: 'Cell' }),
   h2('Getting there'),
-  p('From Interstate 64, take Exit 282 for Northampton Boulevard, then turn onto Wesleyan Drive. The address is about two-thirds of a mile along, on the right. Norfolk International Airport (ORF) is about 10 minutes away by car.'),
+  p('From Interstate 64, take Exit 282 for Northampton Boulevard, then turn onto Wesleyan Drive. The campus is about two-thirds of a mile along, on the right. Norfolk International Airport (ORF) is about 10 minutes from campus. The university was called Virginia Wesleyan University until July 2026, so older maps may show that name.'),
   h2('To be announced'),
   p('Building and rooms, parking, accessibility arrangements, food and drink, and nearby hotels.'),
   h2('What the space needs'),
@@ -158,11 +158,11 @@ const overview = [
 
 /* ---------- Press release ---------- */
 const release = [
-  new D.Paragraph({ spacing: { after: 420 }, children: [new D.ImageRun({ type: 'png', data: fs.readFileSync(path.join(ROOT, 'brand/logo/png/ecic27-primary-color.png')), transformation: { width: 187, height: 40 }, altText: { name: 'ECIC’27', title: 'ECIC’27', description: 'ECIC’27 logo' } })] }),
+  new D.Paragraph({ spacing: { after: 420 }, children: [new D.ImageRun({ type: 'png', data: fs.readFileSync(path.join(ROOT, 'brand/logo/png/ecic27-primary-on-white.png')), transformation: { width: 187, height: 40 }, altText: { name: 'ECIC’27', title: 'ECIC’27', description: 'ECIC’27 logo' } })] }),
   new D.Paragraph({ tabStops: [{ type: D.TabStopType.RIGHT, position: BODY }], spacing: { after: 160 }, children: [run('Press release', { font: HEAD }), run('  For immediate release', { color: SLATE }), run('\t' + E.release_date, { color: SLATE })] }),
   new D.Paragraph({ heading: D.HeadingLevel.HEADING_1, children: [run('East Coast Innovation Conference to hold inaugural event May\u00a022, 2027, in Virginia Beach', { size: 44 })] }),
   p('One-day conference will connect people with real-world experience to the next generation through talks, poster exhibitions and vendor showcases', { style: 'Lead' }),
-  p(`**VIRGINIA BEACH, Va., Dec. 24, 2026** — The East Coast Innovation Conference (ECIC) today announced its inaugural event, ECIC’27, to be held Saturday, May 22, 2027, from 8:00 AM to 4:30 PM at ${E.street} in Virginia Beach.`),
+  p(`**VIRGINIA BEACH, Va., Dec. 24, 2026** — The East Coast Innovation Conference (ECIC) today announced its inaugural event, ECIC’27, to be held Saturday, May 22, 2027, from 8:00 AM to 4:30 PM on the campus of ${E.campus}, ${E.street}, Virginia Beach.`),
   p('ECIC’27 is a multidisciplinary conference for people who have built, discovered or lived through something and are willing to explain how. The program will consist of talks, poster exhibitions and vendor showcases, with time between sessions for the audience to question speakers and presenters directly.'),
   p('The conference is intended for students, early-career professionals, founders, researchers and members of the public. Its purpose is to put first-hand experience, including the decisions and setbacks that published accounts leave out, in front of people who are choosing what to work on next.'),
   h2('Call for participation'),

@@ -86,7 +86,7 @@ def render(path):
     url = EVENT['site_url'] + '/' + ('' if rel == 'index.html' else rel)
     values = {**{k: esc(v) for k, v in EVENT.items()}, 'root': root, 'nav': nav, 'url': url,
               'title': esc(meta['title']), 'description': esc(meta['description']),
-              'theme': meta.get('theme', 'light'), 'agenda': agenda(), 'daybar': daybar(),
+              'theme': meta.get('theme', 'plain'), 'agenda': agenda(), 'daybar': daybar(),
               'speakers': speakers(root), 'news': news(root),
               'robots': '<meta name="robots" content="noindex">' if rel == '404.html' else ''}
     page = (SRC / 'layout.html').read_text('utf8').replace('{{content}}', body.strip())
@@ -105,7 +105,7 @@ def extras(pages):
     ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ECIC//ECIC27//EN', 'BEGIN:VEVENT', 'UID:ecic27@ecic',
            'DTSTAMP:20261224T170000Z', 'DTSTART:20270522T120000Z', 'DTEND:20270522T203000Z',
            "SUMMARY:ECIC'27 – East Coast Innovation Conference",
-           'LOCATION:5817 Wesleyan Drive\\, Virginia Beach\\, VA 23455', 'URL:' + EVENT['register_url'],
+           'LOCATION:Batten University\\, 5817 Wesleyan Drive\\, Virginia Beach\\, VA 23455', 'URL:' + EVENT['register_url'],
            'END:VEVENT', 'END:VCALENDAR', '']
     (ROOT / 'ecic27.ics').write_bytes('\r\n'.join(ics).encode('utf8'))
 

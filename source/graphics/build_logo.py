@@ -4,7 +4,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 HERE=os.path.dirname(os.path.abspath(__file__))
-INK,RED,WHITE='#0B1B26','#D93A17','#FFFFFF'
+BLACK,NEON,BLUE,WHITE='#000000','#E6FF00','#1746FF','#FFFFFF'
 f=TTFont(HERE+'/inter-logo.ttf'); gs=f.getGlyphSet(); cm=f.getBestCmap()
 CAP=1490
 def num(v): 
@@ -72,10 +72,11 @@ def square(parts,side,scale,bg,path):
     open(path,'w',encoding='utf8').write(svg(side,side,body))
 if __name__=='__main__':
     o=sys.argv[1]; os.makedirs(o,exist_ok=True)
-    v={'color':(INK,RED),'reversed':(WHITE,RED),'black':('#000000','#000000'),'white':(WHITE,WHITE)}
+    # neon yellow disappears on white, so the apostrophe turns blue on light grounds
+    v={'on-black':(WHITE,NEON),'on-white':(BLACK,BLUE),'black':(BLACK,BLACK),'white':(WHITE,WHITE)}
     for n,(i,r) in v.items():
         write(f'{o}/ecic27-primary-{n}.svg',primary(i,r))
         write(f'{o}/ecic27-stacked-{n}.svg',stacked(i,r))
         write(f'{o}/ecic27-symbol-{n}.svg',symbol(i,r))
-    square(stacked(WHITE,RED),1000,.62,INK,f'{o}/ecic27-avatar.svg')
-    square(symbol(WHITE,RED),1000,.7,INK,f'{o}/ecic27-app-icon.svg')
+    square(stacked(WHITE,NEON),1000,.62,BLACK,f'{o}/ecic27-avatar.svg')
+    square(symbol(WHITE,NEON),1000,.7,BLACK,f'{o}/ecic27-app-icon.svg')

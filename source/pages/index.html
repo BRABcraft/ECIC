@@ -1,7 +1,7 @@
 ---
 title: ECIC’27 | East Coast Innovation Conference, May 22, 2027
 description: A one-day conference of talks, poster exhibitions and vendor showcases in Virginia Beach, Virginia, on Saturday, May 22, 2027.
-theme: dark
+theme: hero
 ---
 <section class="hero">
   <picture class="hero__map">
@@ -14,7 +14,7 @@ theme: dark
     <p class="hero__lede">One day of talks, poster exhibitions and vendor showcases that puts real-world experience in front of the next generation.</p>
     <div class="actions">
       <a class="button" href="{{register_url}}">Register on Eventbrite</a>
-      <a class="link link--paper" href="{{root}}participate.html#speak">Propose a talk</a>
+      <a class="link" href="{{root}}participate.html#speak">Propose a talk</a>
     </div>
   </div>
 </section>
@@ -22,7 +22,7 @@ theme: dark
   <dl class="wrap facts__row">
     <div><dt>Date</dt><dd>Saturday,<br>May 22, 2027</dd></div>
     <div><dt>Hours</dt><dd>8:00 AM to<br>4:30 PM</dd></div>
-    <div><dt>Location</dt><dd>{{street}},<br>Virginia Beach</dd></div>
+    <div><dt>Location</dt><dd>{{campus}},<br>Virginia Beach</dd></div>
     <div><dt>Edition</dt><dd>Inaugural<br>conference</dd></div>
   </dl>
 </section>
@@ -49,7 +49,7 @@ theme: dark
   </div>
 </section>
 
-<section class="section section--shoal">
+<section class="section section--raised">
   <div class="wrap">
     <div class="headrow">
       <h2 class="display">The day at a glance</h2>
@@ -69,11 +69,11 @@ theme: dark
 </section>
 
 <section class="place">
-  <img src="{{root}}assets/img/coast-light.svg" alt="" width="1400" height="900" loading="lazy">
+  <img src="{{root}}assets/img/coast-blue.svg" alt="" width="1400" height="900" loading="lazy">
   <div class="wrap">
     <div class="place__text">
       <h2 class="display">Virginia Beach, where the coast turns</h2>
-      <p>ECIC’27 meets at {{street}}, close to Norfolk International Airport and Interstate 64.</p>
+      <p>ECIC’27 meets on the campus of {{campus}}, close to Norfolk International Airport and Interstate 64.</p>
       <p><a class="link" href="{{root}}venue.html">Venue and directions</a></p>
     </div>
   </div>
@@ -82,9 +82,9 @@ theme: dark
 <section class="cta">
   <div class="wrap cta__row">
     <h2>Speak, present, exhibit or attend.</h2>
-    <div class="actions"><a class="button button--paper" href="{{root}}participate.html">Take part in ECIC’27</a></div>
+    <div class="actions"><a class="button button--dark" href="{{root}}participate.html">Take part in ECIC’27</a></div>
   </div>
 </section>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Event","name":"East Coast Innovation Conference (ECIC'27)","startDate":"2027-05-22T08:00-04:00","endDate":"2027-05-22T16:30-04:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"5817 Wesleyan Drive","address":{"@type":"PostalAddress","streetAddress":"5817 Wesleyan Drive","addressLocality":"Virginia Beach","addressRegion":"VA","postalCode":"23455","addressCountry":"US"}},"image":"{{site_url}}/assets/img/social-card.png","description":"A one-day conference of talks, poster exhibitions and vendor showcases.","organizer":{"@type":"Person","name":"{{organizer}}"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"{{register_url}}"}}
+{"@context":"https://schema.org","@type":"Event","name":"East Coast Innovation Conference (ECIC'27)","startDate":"2027-05-22T08:00-04:00","endDate":"2027-05-22T16:30-04:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"{{campus}}","address":{"@type":"PostalAddress","streetAddress":"5817 Wesleyan Drive","addressLocality":"Virginia Beach","addressRegion":"VA","postalCode":"23455","addressCountry":"US"}},"image":"{{site_url}}/assets/img/social-card.png","description":"A one-day conference of talks, poster exhibitions and vendor showcases.","organizer":{"@type":"Person","name":"{{organizer}}"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"{{register_url}}"}}
 </script>

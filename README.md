@@ -1,6 +1,6 @@
 # ECIC’27 website and brand
 
-East Coast Innovation Conference, Saturday, May 22, 2027, Virginia Beach, Virginia.
+East Coast Innovation Conference, Saturday, May 22, 2027, Batten University, Virginia Beach, Virginia.
 
 Open `index.html` to view the site. It is plain HTML, CSS and one small script, so any static host works, including GitHub Pages.
 
@@ -52,9 +52,9 @@ py source/graphics/build_logo.py brand/logo/svg   # needs: py -m pip install fon
 
 ## Confirmed and not confirmed
 
-Confirmed: name, date, hours, street address, organizer, free registration on Eventbrite, and a program of talks, poster exhibitions and vendor showcases.
+Confirmed: name, date, hours, venue (campus of Batten University, 5817 Wesleyan Drive), organizer, free registration on Eventbrite, and a program of talks, poster exhibitions and vendor showcases.
 
-Not confirmed, and marked that way everywhere: speakers, sponsors, session times and titles, building, parking, food and hotels.
+Not confirmed, and marked that way everywhere: speakers, sponsors, session times and titles, building and rooms, parking, food and hotels.
 
 ## Credits
 

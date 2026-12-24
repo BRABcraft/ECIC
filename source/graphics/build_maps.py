@@ -3,7 +3,7 @@
 Contours step seaward from the real United States East Coast shoreline.
 Shoreline: Natural Earth 1:10m land (public domain), clipped in coast.geojson.
 
-    py source/graphics/build_maps.py hero|portrait|light|region   (needs: py -m pip install shapely)
+    py source/graphics/build_maps.py hero|portrait|blue|region   (needs: py -m pip install shapely)
 """
 import json, math, os, sys
 from shapely.geometry import LineString, box, shape
@@ -75,7 +75,7 @@ def draw(name, m, sea, land, shore, line, marker, strength=.85, animate=False, e
         s += f'<path fill="{sea}" d="M0 0h{m["W"]}v{m["H"]}H0z"/>'
     if land:
         s += f'<path fill="{land}" fill-rule="evenodd" d="{m["land"]}"/>'
-    s += f'<g class="w" fill="none" stroke="{line}" stroke-width="1">'
+    s += f'<g class="w" fill="none" stroke="{line}" stroke-width="1.15">'
     for i, w in enumerate(m['water']):
         delay = f' style="animation-delay:{.15 + i * .055:.2f}s"' if animate else ''
         s += f'<path opacity="{strength * (1 - i / n) ** 1.05 + .07:.2f}"{delay} d="{w}"/>' if w else ''
@@ -89,16 +89,17 @@ def draw(name, m, sea, land, shore, line, marker, strength=.85, animate=False, e
     print(name, len(s) // 1024, 'KB', 'marker at', round(x), round(y))
 
 
-INK, DEEP, PALE, SHORE, RED = '#0B1B26', '#132A37', '#8DB4C2', '#D5E5EA', '#D93A17'
+SEA, GROUND, WHITE, BLUE, NEON = '#000000', '#0C0F18', '#FFFFFF', '#1746FF', '#E6FF00'
+LINE = '#6485FF'                    # Blue lifted slightly so hairlines read on black
 JOBS = {
     'hero': lambda: draw('coast-hero.svg', make(-85.6, -69.2, 37.55, 1760, 1080, 30, 5.2, 1.07),
-                         INK, DEEP, SHORE, PALE, RED, animate=True),
+                         SEA, GROUND, WHITE, LINE, NEON, strength=1, animate=True),
     'portrait': lambda: draw('coast-portrait.svg', make(-79.4, -71.6, 37.2, 860, 900, 26, 6, 1.07),
-                             INK, DEEP, SHORE, PALE, RED, animate=True, dot=8),
-    'light': lambda: draw('coast-light.svg', make(-82.2, -69.8, 37.6, 1400, 900, 28, 5.2, 1.07),
-                          None, '#EEF3F4', INK, '#4F7482', RED, strength=.8),
+                             SEA, GROUND, WHITE, LINE, NEON, strength=1, animate=True, dot=8),
+    'blue': lambda: draw('coast-blue.svg', make(-82.2, -69.8, 37.6, 1400, 900, 28, 5.2, 1.07),
+                         BLUE, SEA, WHITE, WHITE, NEON, strength=.8),
     'region': lambda: draw('hampton-roads.svg', make(-77.35, -75.35, 36.98, 1200, 900, 22, 8, 1.09, margin=.9, tol=.7),
-                           '#FFFFFF', '#E8EFF1', INK, '#4F7482', RED, strength=.6, dot=11),
+                           SEA, '#141824', WHITE, LINE, NEON, strength=.9, dot=11),
 }
 if __name__ == '__main__':
     for j in sys.argv[1:] or JOBS:
